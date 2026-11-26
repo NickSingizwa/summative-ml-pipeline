@@ -33,6 +33,9 @@ split by class and pump with `scripts/download_data.py`:
 | `data/test/` | 563 | 68 | held-out test set; also used to evaluate every retrained model in production |
 | `data/new_batch/` | 376 | 45 | "new field recordings", never used for training in the notebook; uploaded through the app to demonstrate retraining |
 
+The audio adds up to 1.3 GB, so the repo only holds 8 example clips in each of `data/train/` and `data/test/`.
+`python scripts/download_data.py` rebuilds the full split.
+
 **Model.** The classifier is a compact CNN (163,666 parameters) on 64-band log-mel spectrograms. Per-band
 normalisation is a layer inside the model, so the scaler is saved with it. Optimisation: BatchNorm, Dropout, L2
 weight decay, SpecAugment-style augmentation, class weights for the 1:8 imbalance, Adam, early stopping with best
@@ -308,7 +311,8 @@ summative-ml-pipeline/
 ├── api/main.py                             # FastAPI service
 ├── ui/                                     # dashboard (HTML/CSS/JS, Chart.js)
 ├── data/
-│   ├── train/  test/  new_batch/           # created by scripts/download_data.py (not committed, 1.3 GB)
+│   ├── train/  test/                       # 8 example clips each; full split from scripts/download_data.py (1.3 GB)
+│   ├── new_batch/                          # created by scripts/download_data.py (not committed)
 │   ├── manifest.csv                        # every clip with its split, label and pump
 │   ├── processed/                          # test + replay log-mel tensors, insights.json
 │   ├── samples/                            # held-out demo clips for prediction
