@@ -8,7 +8,7 @@ insights, single-file prediction, bulk upload of new labelled audio, and retrain
 |---|---|
 | **Live app** (Azure Container Apps) | https://pumpsense.kindisland-a6ce7191.southafricanorth.azurecontainerapps.io |
 | **API docs (Swagger)** | https://pumpsense.kindisland-a6ce7191.southafricanorth.azurecontainerapps.io/docs |
-| **Video demo** | _TODO: YouTube link_ |
+| **Video demo** | https://youtu.be/XDfXaXBWuW8 |
 | **GitHub** | https://github.com/NickSingizwa/summative-ml-pipeline |
 | **Notebook** | [`notebook/pump_sound_fault_detection.ipynb`](notebook/pump_sound_fault_detection.ipynb) |
 | **Model files** | [`models/pump_sound_cnn.keras`](models/pump_sound_cnn.keras) and [`models/pump_sound_cnn.h5`](models/pump_sound_cnn.h5) |
